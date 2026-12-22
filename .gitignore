@@ -1,0 +1,11 @@
+# 허용 목록 방식: 소스·문서·번역만 올린다(ROM·빌드 결과물 금지)
+*
+!.gitignore
+!README.md
+!tools/
+!tools/*.py
+!docs/
+!docs/*.md
+!trans/
+!trans/*.tsv
+__pycache__/
