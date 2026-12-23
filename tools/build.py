@@ -3,7 +3,7 @@
 import os,sys,struct,hashlib,shutil,numpy as np
 from multiprocessing import Pool
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE); sys.path.insert(0,HERE)
-import iso,gfx,bg,hook,cdecc; from vbin import rects,allv
+import iso,gfx,bg,hook,cdecc,li; from vbin import rects,allv
 MD5='fbff3c92fbecfbf51b548990582e852d'; OUT=ROOT+'/work/build/mw2_kr.bin'
 def fix(a):
     l,b=a; s=bytearray(b); cdecc.fix_sector(s); return l,bytes(s)
@@ -18,6 +18,7 @@ def main():
             if f not in V: V[f]=(I.rd(f),bytearray(I.rd(f)))
             r=rects(V[f][0])[0][n]; assert r[:4]==(x,y,w,h); o=r[4]; assert hashlib.md5(V[f][0][o:o+w*h*2]).hexdigest()==md; assert a.shape==(h,w*4); V[f][1][o:o+w*h*2]=gfx.pack(a); cnt+=1
     for f,(a,b) in V.items(): new[f]=bytes(b)
+    new.update(li.build()[0])
     HK=hook.build(); new['SLUS_004.01']=hook.patch_exe(I.rd('SLUS_004.01'),HK)
     secs={}   # lba → 새 사용자 자료(서브헤더 8 + 2048)
     for f,b in new.items():

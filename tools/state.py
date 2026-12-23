@@ -14,7 +14,7 @@ RAM 시작은 «본체 EXE 코드 조각»을 찾아 맞춘다(섹션 머리 길
 import argparse, os, struct
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MAINEXE = os.path.join(HERE, '..', 'work', 'disc0', 'SLUS_000.27')   # 원본 실행 파일
+MAINEXE = os.path.join(HERE, '..', 'work', 'disc', 'SLUS_004.01')   # 원본 실행 파일
 PROBE = 0x80050000              # 패치가 안 건드리는 자리
 BASE, HDR = 0x80010000, 0x800
 

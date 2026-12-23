@@ -169,10 +169,18 @@ found:
  addiu $t8,$t8,{lo(a['pk0'])}
  addiu $t8,$t8,{B['pksz']}
 b0:
- lw $a3,0($t9)
  lui $t0,0x00ff
  ori $t0,$t0,0xffff
+ lui $t2,0x0080
+tail:                      # OT[0] 사슬의 맨 끝 꾸러미(조종석·조준점보다 뒤)를 찾음
+ lw $a3,0($t9)
+ lui $t1,0x8000
+ and $t4,$a3,$t2
+ bnez $t4,@tend
  and $a2,$a3,$t0
+ j @tail
+ or $t9,$a2,$t1
+tend:
  lui $t1,0x0900
  lui $a1,0x2c80
  ori $a1,$a1,0x8080
