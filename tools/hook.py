@@ -172,14 +172,29 @@ b0:
  lui $t0,0x00ff
  ori $t0,$t0,0xffff
  lui $t2,0x0080
-tail:                      # OT[0] 사슬의 맨 끝 꾸러미(조종석·조준점보다 뒤)를 찾음
+ ori $t7,$zero,0x4000
+tail:                      # 사슬 맨 끝(ClearOTagR 의 고정 끝 꾸러미 0x8006fdc8)은 프레임마다 새로 안 만들어지므로 절대 고치지 않고 «그 앞»에 끼움
  lw $a3,0($t9)
- lui $t1,0x8000
+ addiu $t7,$t7,-1
  and $t4,$a3,$t2
  bnez $t4,@tend
  and $a2,$a3,$t0
+ beqz $t7,@out
+ lui $t1,0x8000
+ or $t6,$a2,$t1
+ lui $t4,{hi(a['pk0'])}
+ addiu $t4,$t4,{lo(a['pk0'])}
+ subu $t4,$t6,$t4
+ sltiu $t4,$t4,{2*B['pksz']}
+ bnez $t4,@out              # 이미 우리 자막이 걸려 있음(목록을 새로 안 만든 프레임)
+ nop
+ lw $t4,0($t6)
+ nop
+ and $t4,$t4,$t2
+ bnez $t4,@tend
+ nop
  j @tail
- or $t9,$a2,$t1
+ or $t9,$t6,$zero
 tend:
  lui $t1,0x0900
  lui $a1,0x2c80
